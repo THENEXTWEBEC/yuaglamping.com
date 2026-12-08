@@ -464,6 +464,8 @@ footer{background:#5a4433;color:#e6d8c7}
 .package-photo img { width:100%;height:100%;display:block;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.25,1); }
 .package-option:hover .package-photo img,.package-option:focus-within .package-photo img { transform:scale(1.055); }
 .package-content { flex:1;display:flex;flex-direction:column;padding:23px; }
+.package-inclusions{margin:0 0 18px;padding:0;list-style:none;color:#6f6255;font-size:12px;line-height:1.6}.package-inclusions li{padding:4px 0;border-bottom:1px solid rgba(128,86,61,.12)}.package-option--featured .package-option-prices{margin-top:0}.package-schedule{min-height:0!important;margin:13px 0 0!important;font-size:11px!important;line-height:1.55!important;color:#786a5b!important}
+
 .packages-redesign .package-option-top span:first-child {color:#80563d;font-size:10px;}
 .packages-redesign .package-option-top span:last-child {color:#756858;font-size:11px;}
 .packages-redesign .package-option h3 { margin:20px 0 9px;font-size:clamp(27px,2.4vw,34px); }
@@ -660,7 +662,7 @@ footer{background:#5a4433;color:#e6d8c7}
     </form>
     <div class="quote-summary"><div><span class="quote-summary-label">Cotización estimada</span><h4 id="quote-title">Elige tu experiencia.</h4><div class="quote-breakdown" id="quote-breakdown" aria-live="polite"><p>Selecciona las fechas para calcular el total de tu estadía.</p></div><strong class="quote-total" id="quote-total" aria-live="polite">—</strong><p class="quote-foot">Estimado referencial. Los feriados y la disponibilidad se confirman con el equipo YUA.</p></div><button class="button availability-button" id="check-availability" type="button">Reservar en línea</button><p class="availability-status" id="availability-status" role="status"></p></div>
   </div>
-  <p class="prices-note">Huésped adicional: solo hospedaje +$20 por noche; Romance +$25 por persona y noche. En SIGNATURE, adicional +$55 con hospedaje, desayuno y cena o +$85 con masaje. Check-in 15:00 · Check-out 11:00. Feriados se confirman manualmente.</p>
+  <p class="prices-note">Huésped adicional: solo hospedaje +$20 por noche; Amour +$25 por persona y noche. En SIGNATURE, adicional +$55 con hospedaje, desayuno y cena o +$85 con masaje. Check-in 15:00 · Check-out 11:00. Feriados se confirman manualmente.</p>
 </section>
 
 
@@ -939,10 +941,10 @@ footer{background:#5a4433;color:#e6d8c7}
   const totalEl=document.querySelector('#quote-total');
   const breakdown=document.querySelector('#quote-breakdown');
   const title=document.querySelector('#quote-title');
-  const rates={'Escapada':[100,160],'Romance':[135,210],'ZEN':[160,230],'SIGNATURE':[230,285],'YUA WILD':[130,205],'YUA ADRENALINE':[185,255]};
+  const rates={'Escapada':[100,160],'Amour':[135,210],'ZEN':[160,230],'SIGNATURE':[230,285],'YUA WILD':[130,205],'YUA ADRENALINE':[185,255]};
   const capacities={YUA:5,MISAKI:4,TULUM:2,SIWA:4};
-  const guestRates={Escapada:20,Romance:25,SIGNATURE:55};
-  const included={Romance:['Desayuno','Decoración romántica'],ZEN:['Desayuno','Masaje relajante'],SIGNATURE:['Desayuno','Cena','Masaje relajante','Decoración romántica'],'YUA WILD':['Cuadrón'],'YUA ADRENALINE':['RZR']};
+  const guestRates={Escapada:20,Amour:25,SIGNATURE:55};
+  const included={Amour:['Desayuno','Decoración romántica'],ZEN:['Desayuno','Masaje relajante'],SIGNATURE:['Desayuno','Cena','Masaje relajante','Decoración romántica'],'YUA WILD':['Cuadrón'],'YUA ADRENALINE':['RZR']};
   const money=n=>'$'+Number(n).toFixed(2).replace(/\.00$/,'').replace('.',',');
   const safe=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   const row=(label,value,detail='')=>'<div class="quote-line"><span>'+safe(label)+(detail?'<small>'+safe(detail)+'</small>':'')+'</span><strong>'+safe(value)+'</strong></div>';
