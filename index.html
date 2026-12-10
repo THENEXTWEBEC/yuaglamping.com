@@ -464,6 +464,30 @@ footer{background:#5a4433;color:#e6d8c7}
 .package-photo img { width:100%;height:100%;display:block;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.25,1); }
 .package-option:hover .package-photo img,.package-option:focus-within .package-photo img { transform:scale(1.055); }
 .package-content { flex:1;display:flex;flex-direction:column;padding:23px; }
+.package-option--essential .package-photo{aspect-ratio:4/3;background:#33251d}
+.package-option--essential .package-photo img{object-fit:cover;object-position:center 44%}
+.package-more-info{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:12px;padding:12px 0 2px;border:0;border-top:1px solid #cbbba5;background:transparent;color:#493629;text-align:left;font-size:12px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.package-more-info svg{transition:transform .2s}
+.package-more-info:hover svg,.package-more-info:focus-visible svg{transform:translate(4px,-4px)}
+.package-more-info:focus-visible,.package-info-close:focus-visible{outline:2px solid #80563d;outline-offset:4px}
+.package-info-dialog{position:relative;width:min(960px,calc(100% - 28px));max-width:none;max-height:min(90svh,820px);padding:0;overflow:auto;border:1px solid rgba(73,54,41,.15);border-radius:24px;background:#f5efe6;color:#382a23;box-shadow:0 28px 90px rgba(20,14,10,.38)}
+.package-info-dialog::backdrop{background:rgba(28,22,17,.74);backdrop-filter:blur(5px)}
+.package-info-layout{min-height:540px;display:grid;grid-template-columns:minmax(260px,.82fr) minmax(0,1.18fr)}
+.package-info-image{min-height:100%;display:flex;align-items:center;justify-content:center;background:#211913}
+.package-info-image img{width:100%;height:100%;max-height:820px;display:block;object-fit:contain}
+.package-info-content{display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,5vw,58px)}
+.package-info-content .eyebrow{color:#80563d}
+.package-info-content h2{margin:16px 0 14px;font:400 clamp(42px,5vw,62px)/1 var(--serif)}
+.package-info-lead{color:#6f6255;font:400 17px/1.65 var(--serif)}
+.package-info-list{margin:8px 0 20px;padding-left:19px;color:#6f6255;font-size:14px;line-height:1.8}
+.package-info-prices{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:17px 0;border-top:1px solid #d3c4ad;border-bottom:1px solid #d3c4ad}
+.package-info-prices div{display:grid;gap:7px}
+.package-info-prices small{color:#786a5b;font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+.package-info-prices strong{color:#382b21;font:400 27px/1 var(--serif)}
+.package-info-schedule{margin:16px 0;color:#6f6255;font-size:12px;line-height:1.8}
+.package-info-close{position:absolute;z-index:1;top:14px;right:14px;width:42px;height:42px;display:grid;place-items:center;border:1px solid rgba(245,239,230,.5);border-radius:50%;background:rgba(28,22,17,.62);color:#fffaf4;font-size:27px;line-height:1;cursor:pointer}
+@media(max-width:700px){.package-info-layout{grid-template-columns:1fr}.package-info-image{min-height:0;height:min(62svh,520px)}.package-info-content{padding:28px 23px 30px}.package-info-dialog{max-height:92svh;border-radius:20px}.package-info-close{position:sticky;float:right;margin:10px -10px -52px 0}.package-info-image img{object-position:center}}
+
 .package-inclusions{margin:0 0 18px;padding:0;list-style:none;color:#6f6255;font-size:12px;line-height:1.6}.package-inclusions li{padding:4px 0;border-bottom:1px solid rgba(128,86,61,.12)}.package-option--featured .package-option-prices{margin-top:0}.package-schedule{min-height:0!important;margin:13px 0 0!important;font-size:11px!important;line-height:1.55!important;color:#786a5b!important}
 
 .packages-redesign .package-option-top span:first-child {color:#80563d;font-size:10px;}
@@ -545,20 +569,6 @@ footer{background:#5a4433;color:#e6d8c7}
     @media(max-width:700px){.quote-heading{grid-column:auto}.quote-summary{gap:14px}.quote-line{font-size:12px}}
   </style>
 <link rel="stylesheet" href="assets/css/availability-calendar.css?v=1">
-  <style>
-    .package-option--zen .package-photo{aspect-ratio:9/16;background:#493629}
-    .package-option--zen .package-photo img{object-fit:contain;transform:none!important}
-    .package-option--zen:hover .package-photo img,.package-option--zen:focus-within .package-photo img{transform:none!important}
-    .zen-package-details{margin:18px 0 12px;border-top:1px solid #d3c4ad}
-    .zen-package-details summary{padding:13px 0;cursor:pointer;color:#80563d;font-size:12px;font-weight:600;list-style:none}
-    .zen-package-details summary::-webkit-details-marker{display:none}
-    .zen-package-details summary::after{content:"+";float:right;font-size:17px}
-    .zen-package-details[open] summary::after{content:"−"}
-    .zen-package-details-content{padding:0 0 12px;color:#6f6255;font-size:13px;line-height:1.6}
-    .zen-package-details-content ul{padding-left:19px}
-    .zen-package-details-content li+li{margin-top:6px}
-    .zen-package-details-content p{min-height:0!important;margin:10px 0 0}
-  </style>
 </head>
 <body>
   <header class="site-header">
@@ -610,7 +620,7 @@ footer{background:#5a4433;color:#e6d8c7}
   <div class="package-intro"><div><span class="eyebrow">Una estadía a tu manera</span><h2 id="prices-title">Elige cómo<br><em>vivir YUA.</em></h2></div><p>Escapadas para compartir, celebrar o desconectar. Elige el paquete que se siente más tuyo y consulta tus fechas.</p></div>
   <div class="package-visual" role="img" aria-label="Detalles de una estadía en YUA Glamping"><div class="package-visual-copy"><span>Tu próximo recuerdo</span><p>Un lugar para volver <em>a ti.</em></p></div></div>
   <div class="package-grid" aria-label="Paquetes y precios de YUA">
-    <article class="package-option"><div class="package-photo"><img src="assets/yua/exterior-yua-1012.webp" alt="" loading="lazy" decoding="async"></div><div class="package-content"><div class="package-option-top"><span>01 / Esencial</span><span>Para dos</span></div><h3 data-name-for="Escapada">Escapada</h3><p data-description-for="Escapada">Hospedaje para disfrutar YUA a tu propio ritmo.</p><div class="package-option-prices"><div><small>Dom. a vie.</small><strong data-price-for="Escapada" data-rate="weekday">Consultando…</strong></div><div><small>Sáb. / feriado</small><strong data-price-for="Escapada" data-rate="saturday">Consultando…</strong></div></div><button class="package-choose" type="button" data-package="Escapada">Elegir Escapada <svg class="icon-arrow" width="1em" height="1em" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></button></div></article>
+    <article class="package-option package-option--essential"><div class="package-photo"><img src="assets/experience/essential-yua.jpg" alt="Paquete ESSENTIAL en una cabaña YUA Glamping" loading="lazy" decoding="async"></div><div class="package-content"><div class="package-option-top"><span>01 / Solo hospedaje</span><span>Para dos</span></div><h3 data-name-for="Escapada">ESSENTIAL</h3><p data-description-for="Escapada">Solo hospedaje, con cocina y parrilla privada para preparar tus propios alimentos.</p><div class="package-option-prices"><div><small>Dom. a vie.</small><strong data-price-for="Escapada" data-rate="weekday">Consultando…</strong></div><div><small>Sáb. / feriado</small><strong data-price-for="Escapada" data-rate="saturday">Consultando…</strong></div></div><button class="package-more-info" type="button" aria-haspopup="dialog" aria-controls="essential-details" data-open-package-info="essential-details">Más información <svg class="icon-arrow" width="1em" height="1em" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></button></div></article>
     <article class="package-option package-option--featured">
       <div class="package-photo package-photo--illustration package-photo--romance" role="img" aria-label="Paquete romántico: habitación decorada con pétalos y luces"></div>
       <div class="package-content">
@@ -623,36 +633,33 @@ footer{background:#5a4433;color:#e6d8c7}
         <button class="package-choose" type="button" data-package="Romance">Elegir Amour <svg class="icon-arrow" width="1em" height="1em" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></button>
       </div>
     </article>
-    <article class="package-option package-option--zen">
-      <div class="package-photo"><img src="assets/experience/paquete-zen.png" alt="Paquete ZEN: masaje relajante en YUA Glamping" loading="lazy" decoding="async"></div>
-      <div class="package-content">
-        <div class="package-option-top"><span>03 / Bienestar</span><span>Para dos</span></div>
-        <h3 data-name-for="ZEN">ZEN</h3>
-        <p data-description-for="ZEN">Un espacio para desconectarse de la rutina, relajarse y compartir un momento especial en pareja.</p>
-        <div class="package-option-prices">
-          <div><small>Domingo a viernes</small><strong data-price-for="ZEN" data-rate="weekday">$160</strong></div>
-          <div><small>Sábados y feriados</small><strong data-price-for="ZEN" data-rate="saturday">$230</strong></div>
-        </div>
-        <details class="zen-package-details">
-          <summary>Ver información completa</summary>
-          <div class="zen-package-details-content">
-            <p><strong>Incluye:</strong></p>
-            <ul>
-              <li>Una noche de hospedaje para dos personas.</li>
-              <li>Desayuno para la pareja.</li>
-              <li>Masaje relajante de cuerpo completo: 40 minutos por persona.</li>
-            </ul>
-            <p><strong>Tarifas por pareja:</strong> $160 de domingo a viernes; $230 los sábados y feriados.</p>
-            <p>Ubicación: Latacunga, a aproximadamente 90 minutos de Quito.</p>
-          </div>
-        </details>
-        <button class="package-choose" type="button" data-package="ZEN">Elegir ZEN <svg class="icon-arrow" width="1em" height="1em" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></button>
-      </div>
-    </article>
+    <article class="package-option"><div class="package-photo package-photo--illustration package-photo--zen" role="img" aria-label="Masaje en pareja"></div><div class="package-content"><div class="package-option-top"><span>03 / Bienestar</span><span>Para dos</span></div><h3 data-name-for="ZEN">ZEN</h3><p data-description-for="ZEN">Hospedaje y servicios incluidos en este paquete.</p><div class="package-option-prices"><div><small>Dom. a vie.</small><strong data-price-for="ZEN" data-rate="weekday">Consultando…</strong></div><div><small>Sáb. / feriado</small><strong data-price-for="ZEN" data-rate="saturday">Consultando…</strong></div></div><button class="package-choose" type="button" data-package="ZEN">Elegir ZEN <svg class="icon-arrow" width="1em" height="1em" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></button></div></article>
     <article class="package-option"><div class="package-photo package-photo--illustration package-photo--romance" role="img" aria-label="Desayuno y decoración romántica"></div><div class="package-content"><div class="package-option-top"><span>04 / Especial</span><span>Para dos</span></div><h3 data-name-for="SIGNATURE">SIGNATURE</h3><p data-description-for="SIGNATURE">Hospedaje y servicios incluidos en este paquete.</p><div class="package-option-prices"><div><small>Dom. a vie.</small><strong data-price-for="SIGNATURE" data-rate="weekday">Consultando…</strong></div><div><small>Sáb. / feriado</small><strong data-price-for="SIGNATURE" data-rate="saturday">Consultando…</strong></div></div><button class="package-choose" type="button" data-package="SIGNATURE">Elegir SIGNATURE <svg class="icon-arrow" width="1em" height="1em" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></button></div></article>
     <article class="package-option"><div class="package-photo package-photo--illustration package-photo--wild" role="img" aria-label="Cuadrón en un paisaje andino"></div><div class="package-content"><div class="package-option-top"><span>05 / Aventura</span><span>Para dos</span></div><h3 data-name-for="YUA WILD">YUA WILD</h3><p data-description-for="YUA WILD">Hospedaje y servicios incluidos en este paquete.</p><div class="package-option-prices"><div><small>Dom. a vie.</small><strong data-price-for="YUA WILD" data-rate="weekday">Consultando…</strong></div><div><small>Sáb. / feriado</small><strong data-price-for="YUA WILD" data-rate="saturday">Consultando…</strong></div></div><button class="package-choose" type="button" data-package="YUA WILD">Elegir YUA WILD <svg class="icon-arrow" width="1em" height="1em" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></button></div></article>
     <article class="package-option"><div class="package-photo package-photo--illustration package-photo--adrenaline" role="img" aria-label="Vehículo RZR en un paisaje andino"></div><div class="package-content"><div class="package-option-top"><span>06 / Adrenalina</span><span>Para dos</span></div><h3 data-name-for="YUA ADRENALINE">YUA ADRENALINE</h3><p data-description-for="YUA ADRENALINE">Hospedaje y servicios incluidos en este paquete.</p><div class="package-option-prices"><div><small>Dom. a vie.</small><strong data-price-for="YUA ADRENALINE" data-rate="weekday">Consultando…</strong></div><div><small>Sáb. / feriado</small><strong data-price-for="YUA ADRENALINE" data-rate="saturday">Consultando…</strong></div></div><button class="package-choose" type="button" data-package="YUA ADRENALINE">Elegir YUA ADRENALINE <svg class="icon-arrow" width="1em" height="1em" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></button></div></article>
   </div>
+  <dialog class="package-info-dialog" id="essential-details" aria-labelledby="essential-title">
+    <button class="package-info-close" type="button" aria-label="Cerrar información de ESSENTIAL" data-close-package-info>×</button>
+    <div class="package-info-layout">
+      <div class="package-info-image"><img src="assets/experience/essential-yua.jpg" alt="Cabaña de YUA Glamping incluida en el paquete ESSENTIAL"></div>
+      <div class="package-info-content">
+        <span class="eyebrow">01 / Solo hospedaje</span>
+        <h2 id="essential-title">ESSENTIAL</h2>
+        <p class="package-info-lead">Una escapada a tu ritmo para desconectarte de la rutina y disfrutar YUA con total libertad.</p>
+        <ul class="package-info-list">
+          <li>Una noche de hospedaje para dos personas.</li>
+          <li>Cocina y parrilla privada en cada cabaña.</li>
+          <li>Puedes traer tus propios alimentos y preparar tus comidas.</li>
+        </ul>
+        <div class="package-info-prices">
+          <div><small>Domingo a viernes</small><strong data-price-for="Escapada" data-rate="weekday">Consultando…</strong></div>
+          <div><small>Sábados y feriados</small><strong data-price-for="Escapada" data-rate="saturday">Consultando…</strong></div>
+        </div>
+        <p class="package-info-schedule">Latacunga, a 90 minutos de Quito.<br>Check-in: 3:00 p. m. · Check-out: 11:00 a. m.</p>
+        <button class="package-choose" type="button" data-package="Escapada">Cotizar ESSENTIAL <svg class="icon-arrow" width="1em" height="1em" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></button>
+      </div>
+    </div>
+  </dialog>
   <p class="package-caption">Precios por noche para dos personas. Las actividades de aventura se realizan en Machachi, a unos 50 minutos, y están sujetas a horarios y disponibilidad.</p>
   <h3 class="prices-subtitle" id="personaliza">Personaliza tu experiencia</h3>
   <div class="prices-extras" data-live-extras aria-live="polite"><p>Consultando servicios y precios…</p></div>
@@ -673,8 +680,8 @@ footer{background:#5a4433;color:#e6d8c7}
           <div class="quote-dropdown-content"><select name="guests" aria-label="Personas"><option value="2">2 personas</option><option value="3">3 personas</option><option value="4">4 personas</option><option value="5">5 personas</option></select></div>
         </details>
         <details class="quote-dropdown quote-dropdown--package">
-          <summary><span>Paquete</span><strong data-current-value>Escapada</strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-          <div class="quote-dropdown-content"><select name="package" aria-label="Paquete"><option>Escapada</option><option>Amour</option><option>ZEN</option><option>SIGNATURE</option><option>YUA WILD</option><option>YUA ADRENALINE</option></select></div>
+          <summary><span>Paquete</span><strong data-current-value>ESSENTIAL</strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="quote-dropdown-content"><select name="package" aria-label="Paquete"><option value="Escapada">ESSENTIAL</option><option>Amour</option><option>ZEN</option><option>SIGNATURE</option><option>YUA WILD</option><option>YUA ADRENALINE</option></select></div>
         </details>
       </div>
       <details class="quote-dropdown quote-full quote-extras">
@@ -970,6 +977,7 @@ footer{background:#5a4433;color:#e6d8c7}
   const units={'Decoración romántica':'por estadía','Decoración premium':'por estadía','Desayuno':'por pareja','Cena':'por pareja','Masaje relajante':'por pareja','Masaje adicional':'por persona','RZR':'por vehículo','Cuadrón':'por vehículo'};
   const descriptions={'Decoración romántica':'Pétalos, globos, vino, ramo de rosas y letrero LED.','Decoración premium':'Incluye lo anterior y un corazón de pétalos con letrero LED.','Masaje relajante':'Duración aproximada: 40–45 minutos.','RZR':'Una hora · hasta dos personas.','Cuadrón':'Una hora · hasta dos personas.'};
   let config=null;
+  window.YUAPackageLabel=name=>name==='Escapada'?'ESSENTIAL':name;
   const money=n=>new Intl.NumberFormat('es-EC',{style:'currency',currency:'USD',maximumFractionDigits:2}).format(Number(n));
   const safe=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   const row=(label,value,detail='')=>'<div class="quote-line"><span>'+safe(label)+(detail?'<small>'+safe(detail)+'</small>':'')+'</span><strong>'+safe(value)+'</strong></div>';
@@ -979,21 +987,21 @@ footer{background:#5a4433;color:#e6d8c7}
     const extras=Array.isArray(data.extras)?data.extras:[];
     const baseRate=packages.find(pkg=>pkg.name==='Escapada');
     document.querySelectorAll('[data-cabin-base-price]').forEach(el=>el.textContent=baseRate?money(baseRate.weekdayPrice):'Consultar');
-    document.querySelector('[data-guest-rate-note]').textContent='Huésped adicional · '+packages.map(pkg=>pkg.name+': '+(pkg.extraGuestNight==null?'consultar':money(pkg.extraGuestNight)+' por huésped / noche')).join(' · ')+'. ';
+    document.querySelector('[data-guest-rate-note]').textContent='Huésped adicional · '+packages.map(pkg=>window.YUAPackageLabel(pkg.name)+': '+(pkg.extraGuestNight==null?'consultar':money(pkg.extraGuestNight)+' por huésped / noche')).join(' · ')+'. ';
     for(const pkg of packages){
       document.querySelectorAll('[data-price-for]').forEach(el=>{if(el.dataset.priceFor===pkg.name)el.textContent=money(el.dataset.rate==='saturday'?pkg.saturdayPrice:pkg.weekdayPrice)});
       const nameEl=document.querySelector('[data-name-for="'+CSS.escape(pkg.name)+'"]');
-      if(nameEl)nameEl.textContent=pkg.name;
+      if(nameEl)nameEl.textContent=window.YUAPackageLabel(pkg.name);
       const card=[...document.querySelectorAll('.package-option')].find(el=>el.querySelector('.package-choose')?.dataset.package===pkg.name);
-      if(card){const choose=card.querySelector('.package-choose');if(choose)choose.firstChild.nodeValue='Elegir '+pkg.name+' ';}
+      if(card){const choose=card.querySelector('.package-choose');if(choose)choose.firstChild.nodeValue='Elegir '+window.YUAPackageLabel(pkg.name)+' ';}
       const included=Array.isArray(pkg.included)?pkg.included:[];
       const list=document.querySelector('[data-included-for="'+CSS.escape(pkg.name)+'"]');
       const description=document.querySelector('[data-description-for="'+CSS.escape(pkg.name)+'"]');
       if(list&&list.tagName==='UL')list.replaceChildren(...included.map(name=>{const li=document.createElement('li');li.textContent=name;return li}));
-      else if(description)description.textContent=included.length?'Hospedaje y '+included.join(' · ')+'.':'Hospedaje para disfrutar YUA a tu propio ritmo.';
+      else if(description)description.textContent=included.length?'Hospedaje y '+included.join(' · ')+'.':pkg.name==='Escapada'?'Solo hospedaje, con cocina y parrilla privada para preparar tus propios alimentos.':'Hospedaje para disfrutar YUA a tu propio ritmo.';
     }
     const select=form.elements.package,chosen=select.value;
-    select.replaceChildren(...packages.map(pkg=>new Option(pkg.name,pkg.name)));
+    select.replaceChildren(...packages.map(pkg=>new Option(window.YUAPackageLabel(pkg.name),pkg.name)));
     if(packages.some(pkg=>pkg.name===chosen))select.value=chosen;
     extrasList.replaceChildren();extrasOptions.replaceChildren();
     for(const extra of extras){
@@ -1017,7 +1025,7 @@ footer{background:#5a4433;color:#e6d8c7}
     const selected=[...form.querySelectorAll('input[name="extras"]:checked')].map(input=>input.value);
     const pkg=config?.packages?.find(item=>item.name===pkgName),included=pkg?.included||[];
     let estimate=0,valid=Boolean(config&&pkg&&start&&end),invalid='',nights=0,weekdays=0,saturdays=0,lodging=0;
-    title.textContent=pkgName+' · '+cabin;
+    title.textContent=window.YUAPackageLabel(pkgName)+' · '+cabin;
     if(selected.includes('Decoración romántica')&&selected.includes('Decoración premium'))invalid='Elige decoración romántica o premium, no ambas.';
     if(!start||!end){
       breakdown.innerHTML='<p>Selecciona las fechas para calcular el total de tu estadía.</p>';
@@ -1052,7 +1060,7 @@ footer{background:#5a4433;color:#e6d8c7}
     }
     form.querySelector('.quote-options [name="cabin"]').closest('details').querySelector('[data-current-value]').textContent=cabin;
     form.querySelector('.quote-options [name="guests"]').closest('details').querySelector('[data-current-value]').textContent=form.elements.guests.options[form.elements.guests.selectedIndex].text;
-    form.querySelector('.quote-options [name="package"]').closest('details').querySelector('[data-current-value]').textContent=pkgName;
+    form.querySelector('.quote-options [name="package"]').closest('details').querySelector('[data-current-value]').textContent=window.YUAPackageLabel(pkgName);
     form.querySelector('[data-extra-count]').textContent=selected.length?selected.length+' seleccionado'+(selected.length===1?'':'s'):'Ninguno';
   }
   form.addEventListener('input',update);form.addEventListener('change',event=>{update();if(event.target.matches('select'))event.target.closest('details')?.removeAttribute('open')});
@@ -1062,11 +1070,21 @@ footer{background:#5a4433;color:#e6d8c7}
 </script>
 
 <script>
+document.querySelectorAll('[data-open-package-info]').forEach(button=>{
+  button.addEventListener('click',()=>{
+    const dialog=document.getElementById(button.dataset.openPackageInfo);
+    if(dialog&&!dialog.open)dialog.showModal();
+  });
+});
+document.querySelectorAll('[data-close-package-info]').forEach(button=>button.addEventListener('click',()=>button.closest('dialog')?.close()));
+</script>
+<script>
 document.querySelectorAll('.package-choose').forEach(button => {
   button.addEventListener('click', () => {
     const select = document.querySelector('#quote-form select[name="package"]');
     select.closest('details').open = true;
     select.value = button.dataset.package;
+    button.closest('dialog')?.close();
     select.dispatchEvent(new Event('change', {bubbles:true}));
     document.querySelector('#reservas').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',block:'start'});
     select.focus({preventScroll:true});
