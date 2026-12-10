@@ -570,6 +570,20 @@ footer{background:#5a4433;color:#e6d8c7}
     @media(max-width:700px){.quote-heading{grid-column:auto}.quote-summary{gap:14px}.quote-line{font-size:12px}}
   </style>
 <link rel="stylesheet" href="assets/css/availability-calendar.css?v=1">
+  <style>
+    .package-option--zen .package-photo{aspect-ratio:9/16;background:#493629}
+    .package-option--zen .package-photo img{object-fit:contain;transform:none!important}
+    .package-option--zen:hover .package-photo img,.package-option--zen:focus-within .package-photo img{transform:none!important}
+    .zen-package-details{margin:18px 0 12px;border-top:1px solid #d3c4ad}
+    .zen-package-details summary{padding:13px 0;cursor:pointer;color:#80563d;font-size:12px;font-weight:600;list-style:none}
+    .zen-package-details summary::-webkit-details-marker{display:none}
+    .zen-package-details summary::after{content:"+";float:right;font-size:17px}
+    .zen-package-details[open] summary::after{content:"−"}
+    .zen-package-details-content{padding:0 0 12px;color:#6f6255;font-size:13px;line-height:1.6}
+    .zen-package-details-content ul{padding-left:19px}
+    .zen-package-details-content li+li{margin-top:6px}
+    .zen-package-details-content p{min-height:0!important;margin:10px 0 0}
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -634,7 +648,32 @@ footer{background:#5a4433;color:#e6d8c7}
         <button class="package-choose" type="button" data-package="Romance">Elegir Amour <svg class="icon-arrow" width="1em" height="1em" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></button>
       </div>
     </article>
-    <article class="package-option"><div class="package-photo package-photo--illustration package-photo--zen" role="img" aria-label="Masaje en pareja"></div><div class="package-content"><div class="package-option-top"><span>03 / Bienestar</span><span>Para dos</span></div><h3 data-name-for="ZEN">ZEN</h3><p data-description-for="ZEN">Hospedaje y servicios incluidos en este paquete.</p><div class="package-option-prices"><div><small>Dom. a vie.</small><strong data-price-for="ZEN" data-rate="weekday">Consultando…</strong></div><div><small>Sáb. / feriado</small><strong data-price-for="ZEN" data-rate="saturday">Consultando…</strong></div></div><button class="package-choose" type="button" data-package="ZEN">Elegir ZEN <svg class="icon-arrow" width="1em" height="1em" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></button></div></article>
+    <article class="package-option package-option--zen">
+      <div class="package-photo"><img src="assets/experience/paquete-zen.png" alt="Paquete ZEN: masaje relajante en YUA Glamping" loading="lazy" decoding="async"></div>
+      <div class="package-content">
+        <div class="package-option-top"><span>03 / Bienestar</span><span>Para dos</span></div>
+        <h3 data-name-for="ZEN">ZEN</h3>
+        <p data-description-for="ZEN">Un espacio para desconectarse de la rutina, relajarse y compartir un momento especial en pareja.</p>
+        <div class="package-option-prices">
+          <div><small>Domingo a viernes</small><strong data-price-for="ZEN" data-rate="weekday">$160</strong></div>
+          <div><small>Sábados y feriados</small><strong data-price-for="ZEN" data-rate="saturday">$230</strong></div>
+        </div>
+        <details class="zen-package-details">
+          <summary>Ver información completa</summary>
+          <div class="zen-package-details-content">
+            <p><strong>Incluye:</strong></p>
+            <ul>
+              <li>Una noche de hospedaje para dos personas.</li>
+              <li>Desayuno para la pareja.</li>
+              <li>Masaje relajante de cuerpo completo: 40 minutos por persona.</li>
+            </ul>
+            <p><strong>Tarifas por pareja:</strong> $160 de domingo a viernes; $230 los sábados y feriados.</p>
+            <p>Ubicación: Latacunga, a aproximadamente 90 minutos de Quito.</p>
+          </div>
+        </details>
+        <button class="package-choose" type="button" data-package="ZEN">Elegir ZEN <svg class="icon-arrow" width="1em" height="1em" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></button>
+      </div>
+    </article>
     <article class="package-option"><div class="package-photo package-photo--illustration package-photo--romance" role="img" aria-label="Paquete SIGNATURE: desayuno romántico en YUA Glamping"></div><div class="package-content"><div class="package-option-top"><span>04 / Especial</span><span>Para dos</span></div><h3 data-name-for="SIGNATURE">SIGNATURE</h3><p data-description-for="SIGNATURE">Nuestra experiencia más exclusiva, diseñada para consentirse, desconectarse y disfrutar de una escapada romántica inolvidable en pareja.</p><details class="package-details"><summary>Ver todo lo incluido</summary><ul><li>Hospedaje: 1 noche para 2 personas.</li><li>Desayuno para la pareja: 2 tostadas de queso, huevos revueltos, batido, café y té.</li><li>Cena romántica para dos: proteína a elección, acompañada de papas fritas y ensalada.</li><li>Masaje relajante de cuerpo completo: 40 minutos por persona.</li><li>Decoración romántica para sorprender a tu pareja.</li></ul><p>Latacunga, a 90 minutos de Quito. Check-in: 3:00 p. m. · Check-out: 11:00 a. m.</p></details><div class="package-option-prices"><div><small>Dom. a vie.</small><strong data-price-for="SIGNATURE" data-rate="weekday">Consultando…</strong></div><div><small>Sáb. / feriado</small><strong data-price-for="SIGNATURE" data-rate="saturday">Consultando…</strong></div></div><button class="package-choose" type="button" data-package="SIGNATURE">Elegir SIGNATURE <svg class="icon-arrow" width="1em" height="1em" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></button></div></article>
     <article class="package-option"><div class="package-photo package-photo--illustration package-photo--wild" role="img" aria-label="Cuadrón en un paisaje andino"></div><div class="package-content"><div class="package-option-top"><span>05 / Aventura</span><span>Para dos</span></div><h3 data-name-for="YUA WILD">YUA WILD</h3><p data-description-for="YUA WILD">Hospedaje y servicios incluidos en este paquete.</p><div class="package-option-prices"><div><small>Dom. a vie.</small><strong data-price-for="YUA WILD" data-rate="weekday">Consultando…</strong></div><div><small>Sáb. / feriado</small><strong data-price-for="YUA WILD" data-rate="saturday">Consultando…</strong></div></div><button class="package-choose" type="button" data-package="YUA WILD">Elegir YUA WILD <svg class="icon-arrow" width="1em" height="1em" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></button></div></article>
     <article class="package-option"><div class="package-photo package-photo--illustration package-photo--adrenaline" role="img" aria-label="Vehículo RZR en un paisaje andino"></div><div class="package-content"><div class="package-option-top"><span>06 / Adrenalina</span><span>Para dos</span></div><h3 data-name-for="YUA ADRENALINE">YUA ADRENALINE</h3><p data-description-for="YUA ADRENALINE">Hospedaje y servicios incluidos en este paquete.</p><div class="package-option-prices"><div><small>Dom. a vie.</small><strong data-price-for="YUA ADRENALINE" data-rate="weekday">Consultando…</strong></div><div><small>Sáb. / feriado</small><strong data-price-for="YUA ADRENALINE" data-rate="saturday">Consultando…</strong></div></div><button class="package-choose" type="button" data-package="YUA ADRENALINE">Elegir YUA ADRENALINE <svg class="icon-arrow" width="1em" height="1em" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></button></div></article>
